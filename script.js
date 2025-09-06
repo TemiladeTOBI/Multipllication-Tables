@@ -1,9 +1,96 @@
-let a_index, b_index;
+let maxValue, opName, operator, hue, range, result, opFormat;
 
-for (let a_index = 1; a_index <= 12; a_index++) {
-    document.getElementById('table-grid').innerHTML += `<div class="table"><h2>Table ${a_index}</h2></div>`;
-    for (let b_index = 1; b_index <= 12; b_index++) {
-        document.getElementsByClassName('table')[(a_index-1)].innerHTML += `<div class="content-div"><span>${a_index}</span> x <span>${b_index}</span> = <span>${a_index * b_index}</span></div>`;
-        console.log(`${a_index} x ${b_index} = ${a_index * b_index}`);
-    }
+function clrMain() {
+    document.getElementById('main').innerHTML = ``;
 }
+
+function parseFetch() {
+    opFormat = JSON.parse(document.getElementById("operator-form").value)
+    console.log(opFormat.operator, opFormat.name, opFormat.theme);
+}
+
+function iterator() {
+    // Document wipe; Value fetching
+    clrMain(); parseFetch();
+
+    maxValue = parseFloat(document.getElementById('maxValue-form').value);
+    opName = opFormat.name;
+    operator = opFormat.operator;
+    hue = opFormat.theme;
+    range = parseFloat(document.getElementById('range-form').value);
+
+
+    // Computation Loop, given operator is non-default
+    if (hue != 'default') {
+        document.getElementById('title-span').innerText = opName;
+        document.getElementById('header').style.cssText = `color: var(--${hue}-title-color);`;
+
+        for (let value = 1; value <= maxValue; value++) {
+            document.getElementById('main').innerHTML += `<div class="table">
+            <h2 class="header">Table ${value}</h2>
+            <div class="content">
+            </div>
+        </div>`
+
+            for (let index = 1; index <= range; index++) {
+                if (operator != '/') { result = (eval(value + operator + index)) }
+                else { result = (eval(value + operator + index)).toFixed(2) };
+
+                document.getElementsByClassName('content')[value - 1].innerHTML += `<div class="result-div"><span class="result">${value}</span> ${operator} <span class="result">${index}</span> = <span class="result">${result}</span></div>`
+            }
+        }
+    }
+    else {
+        alert('Please select an operation');
+    };
+
+
+    // Document Theme Switching
+    document.getElementById('body').style.backgroundImage = `linear-gradient(var(--${hue}-background-color),var(--${hue}-background-color)), url(./scaled[bw].png)`;
+
+    document.getElementById('operator-form').style.cssText = `border: 2px solid var(--${hue}-border-color);`;
+
+    for (let i = 0; i < document.getElementsByClassName('value-input').length; i++) {
+        document.getElementsByClassName('value-input')[i].style.cssText = `border: 3px solid var(--${hue}-border-color)`;
+    }
+
+    document.getElementById('generate-btn').style.cssText = `
+    color: white;
+    background-color: var(--${hue}-btn-background-color);`;
+
+    for (let i = 0; i < document.getElementsByClassName('table').length; i++) {
+        document.getElementsByClassName('table')[i].style.cssText = `
+    background-color: var(--${hue}-table-color);
+    border: 0.25rem solid var(--${hue}-border-color)`;
+    }
+
+    for (let i = 0; i < document.getElementsByClassName('header').length; i++) {
+        document.getElementsByClassName('header')[i].style.cssText = `background-color: var(--${hue}-table-color);`
+    }
+
+    for (let i = 0; i < document.getElementsByClassName('result').length; i++) {
+        document.getElementsByClassName('result')[i].style.cssText = `
+    display: inline-block;
+    padding: 0.5rem;
+    margin: 0.5rem;
+    background-color: var(--${hue}-result-color);`;
+    }
+};
+
+hoverTransition = () => {
+    document.getElementById('generate-btn').style.cssText = `
+    color: var(--${hue}-titlr-color);
+    background-color: var(--${hue}-border-color);`;
+};
+
+transitionRevert = () => {
+    if (hue != undefined) {
+        document.getElementById('generate-btn').style.cssText = `
+    color: white;
+    background-color: var(--${hue}-btn-background-color);`;
+    }
+};
+
+hoverTrigger = () => {
+    if (hue != undefined) { hoverTransition() };
+};

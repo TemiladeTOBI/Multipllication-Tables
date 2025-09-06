@@ -1,5 +1,48 @@
+:root {
+    /* default */
+    /*#121212*/
+    --default-body-color: #212121;
+    --default-title-color: rgb(49, 49, 49);
+    --default-table-color: #212121;
+    --default-result-color: #313131;
+    --default-border-color: rgba(49, 49, 49, 0.5);
+    --default-background-color: rgba(256, 256, 256, 0.5);
+    /* red */
+    --red-title-color: rgba(256, 49, 49);
+    --red-body-color: rgba(256, 18, 18, 0.125);
+    --red-table-color: rgba(256, 33, 33, 0.125);
+    --red-result-color: rgba(256, 49, 49, 0.125);
+    --red-border-color: rgba(256, 49, 49, 0.5);
+    --red-background-color: rgba(128, 0, 0, 0.5);
+    --red-btn-background-color: hsla(0, 100%, 75%, 0.5);
+    /* green */
+    --green-title-color: rgba(49, 256, 49);
+    --green-body-color: rgba(18, 256, 18, 0.125);
+    --green-table-color: rgba(33, 256, 33, 0.125);
+    --green-result-color: rgba(49, 256, 49, 0.125);
+    --green-border-color: rgba(49, 256, 49, 0.5);
+    --green-background-color: rgba(0, 128, 0, 0.5);
+    --green-btn-background-color: hsla(120, 100%, 75%, 0.5);
+    /* blue */
+    --blue-title-color: rgba(49, 49, 256);
+    --blue-body-color: rgba(18, 18, 256, 0.125);
+    --blue-table-color: rgba(33, 33, 256, 0.125);
+    --blue-result-color: rgba(49, 49, 256, 0.125);
+    --blue-border-color: rgba(49, 49, 256, 0.5);
+    --blue-background-color: rgba(0, 0, 128, 0.5);
+    --blue-btn-background-color: hsla(240, 100%, 75%, 0.5);
+    /* yellow */
+    --yellow-title-color: rgba(256, 256, 49);
+    --yellow-body-color: rgba(256, 256, 18, 0.125);
+    --yellow-table-color: rgba(256, 256, 33, 0.125);
+    --yellow-result-color: rgba(256, 256, 49, 0.125);
+    --yellow-border-color: rgba(256, 256, 49, 0.5);
+    --yellow-background-color: rgba(128, 128, 0, 0.5);
+    --yellow-btn-background-color: hsla(60, 100%, 75%, 0.5);
+}
+
 body {
-    background-image: url(./scaled.png);
+    background-image: url(./scaled[bw].png);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
@@ -9,10 +52,189 @@ body {
     text-transform: uppercase;
     text-align: center;
     text-shadow: 0.25rem 0.25rem 0.25rem black;
-    color: hsl(120, 100%, 80%);
+    color: var(--default-result-color);
 }
 
-#table-grid {
+#form-div {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.value-input {
+    width: 25%;
+    height: 2.5rem;
+    font-size: 1.5rem;
+    font-family: monospace;
+    border: 3px solid var(--default-border-color);
+    padding: 0 1rem;
+    border-radius: 0.125rem;
+    color: white;
+    background-color: transparent;
+    backdrop-filter: blur(0.5rem);
+}
+
+.value-input:placeholder-shown {
+    font-family: sans-serif;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1rem;
+}
+
+.value-input:hover,
+.value-input:focus {
+    box-shadow: 0 0 1rem var(--default-border-color);
+}
+
+#generate-btn {
+    color: var(--default-result-color);
+    background-color: var(--default-background-color);
+    border-top: 2px solid #818181;
+    border-left: 2px solid #818181;
+    border-bottom: 2px solid #313131;
+    border-right: 2px solid #313131;
+    border-radius: 0.35rem;
+    padding: 0.25rem 1rem;
+    font-weight: bold;
+    transition: 0.5s;
+}
+
+#generate-btn:hover {
+    color: var(--default-background-color);
+    background-color: var(--default-result-color);
+    box-shadow: 0 0 0.5rem var(--default-background-color);
+}
+
+/* Select Customization */
+select,
+::picker(select) {
+    appearance: base-select;
+}
+
+#operator-form {
+    border: none;
+    border-radius: 0.2rem;
+    color: white;
+    font-weight: bold;
+    backdrop-filter: blur(0.5rem);
+    padding: 0.5rem 1rem;
+    transition: 0.5s;
+    min-width: 25%;
+    border: 2px solid var(--default-border-color);
+}
+
+#operator-form:hover,
+#operator-form:focus {
+    color: white;
+    background-color: #212121;
+    border: 2px #313131 solid;
+}
+
+#operator-form::picker-icon {
+    color: #515151;
+    transition: rotate 0.5s;
+}
+
+#operator-form:open::picker-icon {
+    rotate: 180deg;
+}
+
+::picker(select) {
+    border: none;
+    background-color: #414141;
+    border-bottom-left-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+}
+
+#operator-form option {
+    display: flex;
+    min-height: 2rem;
+    gap: 1rem;
+    transition: 0.5s;
+    border: 1px solid #515151;
+}
+
+#operator-form option:checked {
+    font-weight: bold;
+}
+
+#operator-form option::checkmark {
+    content: '✔️';
+}
+
+#operator-form option:nth-child(2):hover,
+#operator-form option:nth-child(2):focus,
+#operator-form option:nth-child(2):active {
+    color: white;
+}
+
+#operator-form option:nth-child(3):hover,
+#operator-form option:nth-child(3):focus,
+#operator-form option:nth-child(3):active {
+    color: green;
+    background-color: var(--green-body-color);
+    border: 1px solid var(--green-border-color);
+}
+
+#operator-form option:nth-child(4):hover,
+#operator-form option:nth-child(4):focus,
+#operator-form option:nth-child(4):active {
+    color: red;
+    background-color: var(--red-body-color);
+    border: 1px solid var(--red-border-color)
+}
+
+#operator-form option:nth-child(5):hover,
+#operator-form option:nth-child(5):focus,
+#operator-form option:nth-child(5):active {
+    color: yellow;
+    background-color: var(--yellow-body-color);
+    border: 1px solid var(--yellow-border-color)
+}
+
+#operator-form option:nth-child(6):hover,
+#operator-form option:nth-child(6):focus,
+#operator-form option:nth-child(6):active {
+    color: blue;
+    background-color: var(--blue-body-color);
+    border: 1px solid var(--blue-border-color)
+}
+
+#operator-form option:last-of-type {
+    border-bottom-left-radius: 0.12rem;
+    border-bottom-right-radius: 0.12rem;
+}
+
+.select-emoji {
+    font-size: 1.25rem;
+}
+
+selectedcontent {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: 0.5s;
+}
+
+::picker(select) {
+    opacity: 0;
+    transition: all 0.5s allow-discrete;
+}
+
+::picker(select):popover-open {
+    opacity: 1;
+}
+
+@starting-style {
+    ::picker(select):popover-open {
+        opacity: 0
+    }
+}
+
+/* Select Customization Ends */
+
+#main {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     padding: 1rem;
@@ -20,36 +242,40 @@ body {
 }
 
 [class*="table"] {
-    color: hsl(120, 100%, 90%);
-    /* background-color: hsl(120, 100%, 20%); */
+    color: white;
+    text-align: center;
     backdrop-filter: blur(0.125rem);
     box-shadow: 0.5rem 0.5rem 0.5rem black;
     padding: 1rem;
-    border: 0.25rem solid hsl(120, 100%, 30%);
+    /* border: 0.25rem solid hsl(120, 100%, 30%); */
     border-radius: 0.5rem;
 }
 
 [class*="table"] h2 {
     display: flex;
     justify-content: center;
-    background-color: hsl(120, 100%, 30%);
+    background-color: var(--default-table-color);
     padding: 1rem;
     margin-bottom: 1rem;
     font-weight: 700;
+    text-shadow: 0 0 1rem var(--default-background-color);
 }
 
-[class*="content-div"] {
+[class*="result-div"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 1.5rem;
     font-weight: 700;
     text-align: center;
     margin: 1rem 0;
 }
 
-[class*="content-div"] span {
+[class*="result-div"] span {
     display: inline-block;
     padding: 0.25rem 0.75rem;
     color: white;
-    background-color: hsl(120, 100%, 30%);
+    background-color: var(--default-result-color);
     border-radius: 0.25rem;
 }
 
@@ -58,7 +284,12 @@ body {
         font-size: 3rem;
     }
 
-    #table-grid {
+    #form-div {
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    #main {
         display: grid;
         grid-template-columns: 1fr 1fr;
         padding: 1rem;
@@ -71,10 +302,37 @@ body {
         font-size: 1.75rem;
     }
 
-    #table-grid {
+    #form-div {
+        padding: 1rem;
+    }
+
+    #generate-btn {
+        margin-top: 1rem;
+    }
+
+    #main {
         display: grid;
         grid-template-columns: 1fr;
         padding: 1rem;
         gap: 1rem;
+    }
+}
+
+
+@media only screen and (max-width:500px) {
+    #form-div {
+        flex-direction: column;
+    }
+
+    .value-input {
+        width: 80%;
+    }
+
+    [class*="table"] {
+        padding: 0.5rem;
+    }
+
+    [class*="result-div"] {
+        font-size: 1rem;
     }
 }

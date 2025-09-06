@@ -4,19 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplation Tables</title>
+    <title>Arithmetic Tables</title>
     <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css">
     <script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="body">
     <header id="header">
-        <h1><b>Multiplation Tables</b></h1>
+        <h1><b><span id="title-span">Arithmetic</span> Tables</b></h1>
     </header>
-    <main id="table-grid">
+    <div id="form-div">
+        <input type="number" name="maxValue-form" id="maxValue-form" class="value-input" title="Maximum Value" placeholder="No. of tables..." required>
+        <select name="operator-form" id="operator-form">
+            <button>
+                <selectedcontent></selectedcontent>
+            </button>
+
+            <option value='{"operator":"null", "name":"default", "theme": "default"}'><span
+                    class="select-emoji">⚙️</span><span class="select-option"><i>Select operation</i></span></option>
+            <option value='{"operator":"+", "name":"Addition", "theme": "green"}'><span
+                    class="select-emoji">➕</span>Addition</option>
+            <option value='{"operator":"-", "name":"Subtraction", "theme": "red"}'><span
+                    class="select-emoji">➖</span>Subtraction</option>
+            <option value='{"operator":"*", "name":"Multiplication", "theme": "yellow"}'><span
+                    class="select-emoji">✖️</span>Multiplication</option>
+            <option value='{"operator":"/", "name":"Division", "theme": "blue"}'><span
+                    class="select-emoji">➗</span>Division</option>
+        </select>
+        <input type="number" name="range-form" id="range-form" class="value-input" title="Range Value" placeholder="Highest value for a table..." required>
+        <button id="generate-btn" type="button" onclick="iterator()" onmouseover="hoverTrigger()" onmouseout="transitionRevert()">Generate</button>
+    </div>
+    <main id="main">
     </main>
+    <script src="./script.js"></script>
 </body>
-<script src="./script.js"></script>
 
 </html>
