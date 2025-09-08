@@ -1,5 +1,13 @@
 let maxValue, opName, operator, hue, range, result, opFormat;
 
+// Detect orientation
+let bgOrientation;
+if (window.matchMedia("(orientation:landscape)").matches) {
+    bgOrientation = './scaled[bw].png'}
+else {bgOrientation = './scaled[bw-portrait.png]'};
+// console.log(bgOrientation);
+
+
 function clrMain() {
     document.getElementById('main').innerHTML = ``;
 }
@@ -46,7 +54,7 @@ function iterator() {
 
 
     // Document Theme Switching
-    document.getElementById('body').style.backgroundImage = `linear-gradient(var(--${hue}-background-color),var(--${hue}-background-color)), url(./scaled[bw].png)`;
+    document.getElementById('body').style.backgroundImage = `linear-gradient(var(--${hue}-background-color),var(--${hue}-background-color)), url(${bgOrientation})`;
 
     document.getElementById('operator-form').style.cssText = `border: 2px solid var(--${hue}-border-color);`;
 
