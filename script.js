@@ -61,7 +61,7 @@ function iterator() {
     for (let i = 0; i < document.getElementsByClassName('table').length; i++) {
         document.getElementsByClassName('table')[i].style.cssText = `
     background-color: var(--${hue}-table-color);
-    border: 0.25rem solid var(--${hue}-border-color)`;
+    border: 0.125rem solid var(--${hue}-border-color)`;
     }
 
     for (let i = 0; i < document.getElementsByClassName('header').length; i++) {

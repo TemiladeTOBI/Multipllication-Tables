@@ -8,7 +8,7 @@
     --default-border-color: rgba(49, 49, 49, 0.5);
     --default-background-color: rgba(256, 256, 256, 0.5);
     /* red */
-    --red-title-color: rgba(256, 49, 49);
+    --red-title-color: rgba(175, 49, 49);
     --red-body-color: rgba(256, 18, 18, 0.125);
     --red-table-color: rgba(256, 33, 33, 0.125);
     --red-result-color: rgba(256, 49, 49, 0.125);
@@ -16,15 +16,15 @@
     --red-background-color: rgba(128, 0, 0, 0.5);
     --red-btn-background-color: hsla(0, 100%, 75%, 0.5);
     /* green */
-    --green-title-color: rgba(49, 256, 49);
+    --green-title-color: rgba(49, 175, 49);
     --green-body-color: rgba(18, 256, 18, 0.125);
     --green-table-color: rgba(33, 256, 33, 0.125);
     --green-result-color: rgba(49, 256, 49, 0.125);
     --green-border-color: rgba(49, 256, 49, 0.5);
-    --green-background-color: rgba(0, 128, 0, 0.5);
+    --green-background-color: rgba(0, 128, 0, 0.25);
     --green-btn-background-color: hsla(120, 100%, 75%, 0.5);
     /* blue */
-    --blue-title-color: rgba(49, 49, 256);
+    --blue-title-color: rgba(49, 49, 175);
     --blue-body-color: rgba(18, 18, 256, 0.125);
     --blue-table-color: rgba(33, 33, 256, 0.125);
     --blue-result-color: rgba(49, 49, 256, 0.125);
@@ -32,12 +32,12 @@
     --blue-background-color: rgba(0, 0, 128, 0.5);
     --blue-btn-background-color: hsla(240, 100%, 75%, 0.5);
     /* yellow */
-    --yellow-title-color: rgba(256, 256, 49);
+    --yellow-title-color: rgba(175, 175, 49);
     --yellow-body-color: rgba(256, 256, 18, 0.125);
     --yellow-table-color: rgba(256, 256, 33, 0.125);
     --yellow-result-color: rgba(256, 256, 49, 0.125);
     --yellow-border-color: rgba(256, 256, 49, 0.5);
-    --yellow-background-color: rgba(128, 128, 0, 0.5);
+    --yellow-background-color: rgba(128, 128, 0, 0.35);
     --yellow-btn-background-color: hsla(60, 100%, 75%, 0.5);
 }
 
@@ -247,8 +247,14 @@ selectedcontent {
     backdrop-filter: blur(0.125rem);
     box-shadow: 0.5rem 0.5rem 0.5rem black;
     padding: 1rem;
-    /* border: 0.25rem solid hsl(120, 100%, 30%); */
+    border: 0.125rem solid transparent;
     border-radius: 0.5rem;
+    transition: 0.25s;
+}
+
+[class*="table"]:hover, [class*="table"]:focus {
+    transform: scale(1.05,1.05);
+    border: 0.2rem solid transparent;
 }
 
 [class*="table"] h2 {
@@ -258,7 +264,7 @@ selectedcontent {
     padding: 1rem;
     margin-bottom: 1rem;
     font-weight: 700;
-    text-shadow: 0 0 1rem var(--default-background-color);
+    /* text-shadow: 0 0 1rem var(--default-background-color); */
 }
 
 [class*="result-div"] {
