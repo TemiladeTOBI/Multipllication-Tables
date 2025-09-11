@@ -41,11 +41,44 @@
     --yellow-btn-background-color: hsla(60, 100%, 75%, 0.5);
 }
 
-body {
+.body {
     background-image: url(./scaled[bw].png);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    transition: 2s;
+}
+
+.body-green {
+    background-image: url(./scaled[green].png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    transition: 2s;
+}
+
+.body-red {
+    background-image: url(./scaled[red].png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    transition: 2s;
+}
+
+.body-yellow {
+    background-image: url(./scaled[yellow].png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    transition: 2s;
+}
+
+.body-blue {
+    background-image: url(./scaled[blue].png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    transition: 2s;
 }
 
 #header {
@@ -252,8 +285,9 @@ selectedcontent {
     transition: 0.25s;
 }
 
-[class*="table"]:hover, [class*="table"]:focus {
-    transform: scale(1.05,1.05);
+[class*="table"]:hover,
+[class*="table"]:focus {
+    transform: scale(1.05, 1.05);
     border: 0.2rem solid transparent;
 }
 
@@ -344,7 +378,23 @@ selectedcontent {
 }
 
 @media only screen and (orientation: portrait) {
-    body {
+    .body {
         background-image: url(./scaled[bw-portrait].png);
+    }
+
+    .body-red {
+        background-image: url(./scaled[bw-portrait-red].png);
+    }
+
+    .body-green {
+        background-image: url(./scaled[bw-portrait-green].png);
+    }
+
+    .body-blue {
+        background-image: url(./scaled[bw-portrait-blue].png);
+    }
+
+    .body-yellow {
+        background-image: url(./scaled[bw-portrait-yellow].png);
     }
 }

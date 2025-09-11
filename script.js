@@ -17,6 +17,11 @@ function parseFetch() {
     console.log(opFormat.operator, opFormat.name, opFormat.theme);
 }
 
+let classfetch = () => {
+    let cName = document.getElementById('body').className;
+    return cName;
+};
+
 function iterator() {
     // Document wipe; Value fetching
     clrMain(); parseFetch();
@@ -54,7 +59,8 @@ function iterator() {
 
 
     // Document Theme Switching
-    document.getElementById('body').style.backgroundImage = `linear-gradient(var(--${hue}-background-color),var(--${hue}-background-color)), url(${bgOrientation})`;
+    // document.getElementById('body').style.backgroundImage = `linear-gradient(var(--${hue}-background-color),var(--${hue}-background-color)), url(${bgOrientation})`;
+    document.getElementsByClassName(classfetch())[0].className = `body-${hue}`;
 
     document.getElementById('operator-form').style.cssText = `border: 2px solid var(--${hue}-border-color);`;
 
